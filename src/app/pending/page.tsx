@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -7,8 +8,31 @@ import { LogOut } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 export default function PendingPage() {
-  const { data: session, status } = useSession();
+  const { data: session, status, update } = useSession();
   const router = useRouter();
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      void update().catch((error: unknown) => {
+        console.error("Pending approval session refresh failed:", error);
+      });
+    }, 15_000);
+
+    return () => window.clearInterval(intervalId);
+  }, [update]);
+
+  useEffect(() => {
+    if (!session?.user?.id) {
+      if (status === "unauthenticated") router.replace("/login");
+      return;
+    }
+
+    if (session.user.role === "ADMIN") {
+      router.replace("/admin/dashboard");
+    } else if (session.user.status === "APPROVED") {
+      router.replace("/dashboard");
+    }
+  }, [router, session, status]);
 
   if (status === "loading") {
     return (
@@ -18,13 +42,7 @@ export default function PendingPage() {
     );
   }
 
-  if (!session?.user?.id) {
-    router.push("/login");
-    return null;
-  }
-
-  if (session.user.status === "APPROVED") {
-    router.push("/dashboard");
+  if (!session?.user?.id || session.user.status === "APPROVED" || session.user.role === "ADMIN") {
     return null;
   }
 

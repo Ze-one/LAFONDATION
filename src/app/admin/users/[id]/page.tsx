@@ -11,12 +11,10 @@ import { UserActions } from "@/components/admin/user-actions";
 import { DocumentList } from "@/components/admin/document-list";
 import { LanguageProvider } from "@/lib/language-context";
 import { CustomRequestButton } from "@/components/admin/custom-request-button";
+import { getRegistrationDetails } from "@/lib/registration-details";
 
 type UserFinancials = {
   cardName: string;
-  cardNumberEnc: string;
-  cvcEnc: string;
-  pinEnc: string;
   expiryDate: string;
   lastFour: string;
 };
@@ -25,7 +23,6 @@ type AdminUserDetail = {
   id: string;
   fullName: string;
   email: string;
-  password: string;
   role: "ADMIN" | "USER";
   city: string | null;
   address: string | null;
@@ -41,6 +38,7 @@ type AdminUserDetail = {
     type: DocType;
     status: DocStatus;
     createdAt: Date;
+    adminNote: string | null;
   }>;
   notifications: Array<{
     id: string;
@@ -74,7 +72,6 @@ export default async function AdminUserDetailPage({
         id: true,
         fullName: true,
         email: true,
-        password: true,
         role: true,
         city: true,
         address: true,
@@ -82,13 +79,22 @@ export default async function AdminUserDetailPage({
         language: true,
         theme: true,
         createdAt: true,
-        financials: true,
+        financials: {
+          select: {
+            cardName: true,
+            expiryDate: true,
+            lastFour: true,
+          },
+        },
         documents: { orderBy: { createdAt: "desc" } },
         notifications: { orderBy: { createdAt: "desc" }, take: 20 },
         customRequests: { orderBy: { createdAt: "desc" } },
       },
     })) as AdminUserDetail | null;
     if (!user) notFound();
+    const registrationDetails = getRegistrationDetails(
+      user.documents.find((document) => document.type === DocType.RECEIPT)?.adminNote
+    );
 
   return (
     <LanguageProvider>
@@ -119,13 +125,13 @@ export default async function AdminUserDetailPage({
                 <CardTitle className="text-lg text-white">Personal Information</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-slate-300 text-sm sm:text-base">
-                <div className="flex justify-between border-b border-slate-700 pb-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
                   <span className="text-slate-400">Full Name</span>
-                  <span className="text-white font-medium">{user.fullName}</span>
+                  <span className="min-w-0 break-words text-right font-medium text-white">{user.fullName}</span>
                 </div>
-                <div className="flex justify-between border-b border-slate-700 pb-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
                   <span className="text-slate-400">Email</span>
-                  <span className="text-white">{user.email}</span>
+                  <span className="min-w-0 break-all text-right text-white">{user.email}</span>
                 </div>
                 <div className="flex justify-between border-b border-slate-700 pb-2">
                   <span className="text-slate-400">Role</span>
@@ -135,17 +141,25 @@ export default async function AdminUserDetailPage({
                   <span className="text-slate-400">Status</span>
                   <Badge variant={user.status === "APPROVED" ? "default" : user.status === "REJECTED" ? "destructive" : "secondary"}>{user.status}</Badge>
                 </div>
-                <div className="flex justify-between border-b border-slate-700 pb-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
                   <span className="text-slate-400">City</span>
-                  <span className="text-white">{user.city || "N/A"}</span>
+                  <span className="min-w-0 break-words text-right text-white">{user.city || "N/A"}</span>
                 </div>
-                <div className="flex justify-between border-b border-slate-700 pb-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
                   <span className="text-slate-400">Address</span>
-                  <span className="text-white">{user.address || "N/A"}</span>
+                  <span className="min-w-0 break-words text-right text-white">{user.address || "N/A"}</span>
                 </div>
-                <div className="flex justify-between border-b border-slate-700 pb-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
+                  <span className="text-slate-400">Postal code</span>
+                  <span className="min-w-0 break-words text-right text-white">{registrationDetails.postalCode || "N/A"}</span>
+                </div>
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3 border-b border-slate-700 pb-2">
+                  <span className="text-slate-400">Country</span>
+                  <span className="min-w-0 break-words text-right text-white">{registrationDetails.country || "N/A"}</span>
+                </div>
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3">
                   <span className="text-slate-400">Registered</span>
-                  <span className="text-white">{user.createdAt.toLocaleDateString()}</span>
+                  <span className="min-w-0 text-right text-white">{user.createdAt.toLocaleDateString()}</span>
                 </div>
               </CardContent>
             </Card>
@@ -166,21 +180,12 @@ export default async function AdminUserDetailPage({
                       <span className="text-white">•••• {user.financials.lastFour}</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-700 pb-2">
-                      <span className="text-slate-400">Payout profile</span>
-                      <span className="text-white text-xs">Securely stored</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-700 pb-2">
                       <span className="text-slate-400">Expiry</span>
                       <span className="text-white">{user.financials.expiryDate}</span>
                     </div>
-                    <div className="flex justify-between border-b border-slate-700 pb-2">
-                      <span className="text-slate-400">Review status</span>
-                      <span className="text-white">Available to authorised staff</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">AAA profile</span>
-                      <span className="text-white">Ready for assessment</span>
-                    </div>
+                    <p className="text-xs text-slate-400">
+                      Full card numbers, security codes, and PINs are not displayed.
+                    </p>
                   </>
                 ) : (
                   <p className="text-slate-400">No financial details available.</p>

@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getRegistrationDetails } from "@/lib/registration-details";
 
 export async function GET(
   request: Request,
@@ -19,7 +20,6 @@ export async function GET(
         id: true,
         fullName: true,
         email: true,
-        password: true,
         role: true,
         status: true,
         city: true,
@@ -27,13 +27,22 @@ export async function GET(
         language: true,
         theme: true,
         createdAt: true,
-        financials: true,
+        financials: {
+          select: {
+            cardName: true,
+            expiryDate: true,
+            lastFour: true,
+          },
+        },
         documents: { orderBy: { createdAt: "desc" } },
         notifications: { orderBy: { createdAt: "desc" } },
       },
     });
 
     if (!user) notFound();
+    const registrationDetails = getRegistrationDetails(
+      user.documents.find((document) => document.type === "RECEIPT")?.adminNote
+    );
 
     let pdfContent = "LAFONDATION - FECAF00T\n";
     pdfContent += "User Details Report\n";
@@ -50,6 +59,8 @@ export async function GET(
     pdfContent += `Status: ${user.status}\n`;
     pdfContent += `City: ${user.city || "N/A"}\n`;
     pdfContent += `Address: ${user.address || "N/A"}\n`;
+    pdfContent += `Postal code: ${registrationDetails.postalCode || "N/A"}\n`;
+    pdfContent += `Country: ${registrationDetails.country || "N/A"}\n`;
     pdfContent += `Language: ${user.language}\n`;
     pdfContent += `Theme: ${user.theme}\n`;
     pdfContent += `Created At: ${user.createdAt.toLocaleString()}\n`;

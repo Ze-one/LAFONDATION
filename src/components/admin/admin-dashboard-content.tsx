@@ -16,6 +16,8 @@ interface User {
   role: Role;
   city: string | null;
   address: string | null;
+  country: string | null;
+  postalCode: string | null;
   createdAt: Date;
   financials: { cardName: string; expiryDate: string; lastFour: string } | null;
   _count: { documents: number; notifications: number };
