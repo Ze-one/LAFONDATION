@@ -23,9 +23,9 @@ export function LoginForm() {
   if (status === "authenticated" && session?.user) {
     if (session.user.role === "ADMIN") {
       router.push("/admin/dashboard");
-    } else if (session.user.status !== "APPROVED") {
-      router.push("/pending");
     } else {
+      // The dashboard server enforces the approval status; do not
+      // redirect based on the possibly stale session status.
       router.push("/dashboard");
     }
     return null;
