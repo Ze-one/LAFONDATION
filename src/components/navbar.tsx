@@ -84,7 +84,7 @@ export function Navbar() {
 
   if (!showNav) {
     return (
-      <nav className="sticky top-0 z-50 border-b border-slate-200/70 bg-background/95 backdrop-blur-sm">
+      <nav className="sticky top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-14 sm:h-16 items-center justify-between">
             <Link 
@@ -109,7 +109,7 @@ export function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur-sm">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#171717]/95 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-14 sm:h-16 items-center justify-between">
           <Link 
@@ -129,8 +129,8 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-blue-400 ${
-                  isActive(link.href) ? "text-blue-400" : "text-slate-400"
+                className={`text-sm font-medium transition-colors hover:text-[#f6e900] ${
+                  isActive(link.href) ? "text-[#f6e900]" : "text-white/60"
                 }`}
               >
                 {link.label}
@@ -141,7 +141,7 @@ export function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => { setShowNotifications(!showNotifications); if (!showNotifications) markAsRead(); }}
-                  className="relative p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="relative p-2 rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.352 2.352 0 0118 15.171V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v4.171a2.352 2.352 0 01-.405 1.424l-1.405 1.405m12.728 0a2 2 0 00-2.828-2.828l-1.414 1.414a2 2 0 01-2.828 0L8 10.586" />
@@ -154,20 +154,20 @@ export function Navbar() {
                 </button>
                 
                 {showNotifications && (
-                  <div className="absolute right-0 top-full mt-2 w-80 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden">
-                    <div className="p-3 border-b border-slate-700 flex items-center justify-between">
-                      <h3 className="font-semibold text-white">Notifications</h3>
-                      <span className="text-xs text-slate-400">{unreadCount} unread</span>
+                  <div className="absolute right-0 top-full mt-2 w-80 bg-[#171717] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+                    <div className="p-3 border-b border-white/10 flex items-center justify-between">
+                      <h3 className="font-semibold text-white">{t("notificationsTitle")}</h3>
+                      <span className="text-xs text-white/60">{unreadCount} unread</span>
                     </div>
                     <div className="max-h-80 overflow-y-auto">
                       {notifications.length === 0 ? (
-                        <p className="p-4 text-sm text-slate-400 text-center">No notifications</p>
+                        <p className="p-4 text-sm text-white/60 text-center">{t("noNotifications")}</p>
                       ) : (
                         notifications.slice(0, 5).map((notif) => (
-                          <div key={notif.id} className={`p-3 border-b border-slate-800 hover:bg-slate-800/50 ${!notif.isRead ? "bg-blue-500/5" : ""}`}>
+                          <div key={notif.id} className={`p-3 border-b border-white/10 hover:bg-white/10 ${!notif.isRead ? "bg-[#f6e900]/10" : ""}`}>
                             <p className="text-sm font-medium text-white">{notif.title}</p>
-                            <p className="text-xs text-slate-400 mt-1">{notif.message}</p>
-                            <p className="text-xs text-slate-500 mt-1">
+                            <p className="text-xs text-white/60 mt-1">{notif.message}</p>
+                            <p className="text-xs text-white/40 mt-1">
                               {new Date(notif.createdAt).toLocaleDateString()}
                             </p>
                           </div>
@@ -175,8 +175,8 @@ export function Navbar() {
                       )}
                     </div>
                     {(pathname === "/dashboard" || pathname === "/admin/dashboard") && (
-                      <Link href={pathname} onClick={() => setShowNotifications(false)} className="block p-2 text-center text-sm text-blue-400 hover:text-blue-300 border-t border-slate-700">
-                        View all in dashboard
+                      <Link href={pathname} onClick={() => setShowNotifications(false)} className="block p-2 text-center text-sm text-[#f6e900] hover:text-white border-t border-white/10">
+                        {t("viewAllInDashboard")}
                       </Link>
                     )}
                   </div>
@@ -192,7 +192,7 @@ export function Navbar() {
             {isAuthenticated && (
               <button
                 onClick={() => { setShowNotifications(!showNotifications); if (!showNotifications) markAsRead(); }}
-                className="relative p-2 rounded-md text-slate-400 hover:text-white"
+                className="relative p-2 rounded-md text-white/60 hover:text-white"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.352 2.352 0 0118 15.171V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v4.171a2.352 2.352 0 01-.405 1.424l-1.405 1.405m12.728 0a2 2 0 00-2.828-2.828l-1.414 1.414a2 2 0 01-2.828 0L8 10.586" />
@@ -208,7 +208,7 @@ export function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800"
+              className="inline-flex items-center justify-center p-2 rounded-md text-white/60 hover:text-white hover:bg-white/10"
               aria-label="Toggle menu"
             >
               {isOpen ? (
@@ -225,7 +225,7 @@ export function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="border-t border-slate-800 md:hidden py-3">
+          <div className="border-t border-white/10 md:hidden py-3">
             <div className="flex flex-col space-y-2">
               {navLinks.map((link) => (
                 <Link
@@ -234,8 +234,8 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? "bg-blue-500/10 text-blue-400"
-                      : "text-slate-400 hover:bg-slate-800"
+                      ? "bg-[#f6e900]/15 text-[#9c9200]"
+                      : "text-white/60 hover:bg-white/10"
                   }`}
                 >
                   {link.label}

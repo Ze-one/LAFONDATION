@@ -37,7 +37,7 @@ export function AdminDashboardContent({
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-dvh bg-[#f1f0eb] px-4 py-10 text-[#171717] sm:py-16">
+    <main className="min-h-dvh bg-[#fbfbf8] px-4 py-10 text-[#171717] sm:py-16">
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="rounded-3xl bg-[#171717] p-4 text-white shadow-xl sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -83,7 +83,7 @@ export function AdminDashboardContent({
         <Card className="border-black/10 bg-[#171717] text-white shadow-xl">
           <CardContent className="p-6 sm:p-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div><p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#f6e900]">Global telemetry</p><h2 className="mt-2 text-2xl font-black uppercase">We&apos;ve reached so far</h2></div>
+              <div><p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#f6e900]">{t("globalTelemetry")}</p><h2 className="mt-2 text-2xl font-black uppercase">{t("reachedSoFar")}</h2></div>
               <p className="text-sm text-white/55">{pendingApprovals} applications awaiting review</p>
             </div>
             <div className="mt-7 h-4 overflow-hidden rounded-full bg-white/10"><div className="h-full w-[78%] rounded-full bg-[#f6e900]" /></div>

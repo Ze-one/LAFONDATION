@@ -61,3 +61,41 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+@layer utilities {
+  @keyframes lafondation-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes lafondation-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-up {
+    animation: lafondation-fade-up 0.5s ease-out both;
+  }
+
+  .animate-fade-in {
+    animation: lafondation-fade-in 0.4s ease-out both;
+  }
+
+  .lafondation-card {
+    @apply rounded-2xl border border-black/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#f6e900] hover:shadow-xl;
+  }
+
+  .lafondation-dark-card {
+    @apply rounded-3xl bg-[#171717] text-white shadow-xl;
+  }
+}

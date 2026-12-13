@@ -182,7 +182,7 @@ export function ChatComponent({ currentUserId, currentUserRole, isAdmin = false 
 
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.length === 0 ? (
-              <p className="text-slate-400 text-center text-sm">No messages yet. Start a conversation!</p>
+              <p className="text-slate-400 text-center text-sm">{t("noMessagesYet")}</p>
             ) : (
               messages.map(msg => (
                 <div
