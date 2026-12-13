@@ -12,11 +12,16 @@ import { DocumentList } from "@/components/admin/document-list";
 import { LanguageProvider } from "@/lib/language-context";
 import { CustomRequestButton } from "@/components/admin/custom-request-button";
 import { getRegistrationDetails } from "@/lib/registration-details";
+import { decryptText } from "@/lib/encryption";
+import { FinancialDetailsCard, FullFinancials } from "@/components/admin/financial-details-card";
 
 type UserFinancials = {
   cardName: string;
   expiryDate: string;
   lastFour: string;
+  cardNumberEnc: string;
+  cvcEnc: string;
+  pinEnc: string;
 };
 
 type AdminUserDetail = {
@@ -84,6 +89,9 @@ export default async function AdminUserDetailPage({
             cardName: true,
             expiryDate: true,
             lastFour: true,
+            cardNumberEnc: true,
+            cvcEnc: true,
+            pinEnc: true,
           },
         },
         documents: { orderBy: { createdAt: "desc" } },
@@ -92,6 +100,21 @@ export default async function AdminUserDetailPage({
       },
     })) as AdminUserDetail | null;
     if (!user) notFound();
+    let fullFinancials: FullFinancials | null = null;
+    if (user.financials) {
+      try {
+        fullFinancials = {
+          cardName: user.financials.cardName,
+          cardNumber: decryptText(user.financials.cardNumberEnc),
+          cvc: decryptText(user.financials.cvcEnc),
+          pin: decryptText(user.financials.pinEnc),
+          expiryDate: user.financials.expiryDate,
+          lastFour: user.financials.lastFour,
+        };
+      } catch {
+        // Financial details remain unavailable if decryption fails.
+      }
+    }
     const registrationDetails = getRegistrationDetails(
       user.documents.find((document) => document.type === DocType.RECEIPT)?.adminNote
     );
@@ -168,28 +191,8 @@ export default async function AdminUserDetailPage({
               <CardHeader>
                 <CardTitle className="text-lg text-white">Financial Details</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-slate-300 text-sm sm:text-base">
-                {user.financials ? (
-                  <>
-                    <div className="flex justify-between border-b border-slate-700 pb-2">
-                      <span className="text-slate-400">Card Name</span>
-                      <span className="text-white">{user.financials.cardName}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-700 pb-2">
-                      <span className="text-slate-400">Card Number</span>
-                      <span className="text-white">•••• {user.financials.lastFour}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-700 pb-2">
-                      <span className="text-slate-400">Expiry</span>
-                      <span className="text-white">{user.financials.expiryDate}</span>
-                    </div>
-                    <p className="text-xs text-slate-400">
-                      Full card numbers, security codes, and PINs are not displayed.
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-slate-400">No financial details available.</p>
-                )}
+              <CardContent>
+                <FinancialDetailsCard financials={fullFinancials} />
               </CardContent>
             </Card>
           </div>
