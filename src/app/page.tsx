@@ -152,10 +152,12 @@ export default function Home() {
           </div>
         </div>
         <div className="aid-hero-media">
-          <video autoPlay muted loop playsInline poster="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2200&q=85" />
+          <video autoPlay muted loop playsInline poster="https://aid-foundation.com/wp-content/uploads/2023/08/home-vorteile-1-1024x779.webp">
+            <source src="https://aid-foundation.com/wp-content/uploads/2023/08/AIDmyGenerationSymposium-Short.mp4" type="video/mp4" />
+          </video>
           <div className="aid-media-cards">
             <div className="aid-media-card">
-              <img src="https://images.unsplash.com/photo-1523240795654-9207284b7843?auto=format&fit=crop&w=800&q=85" alt="LAFONDATION student" />
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85" alt="LAFONDATION student" />
             </div>
             <div className="aid-media-card">
               <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=85" alt="LAFONDATION entrepreneur" />
@@ -227,7 +229,7 @@ export default function Home() {
           <p className="aid-note">We do not fund debt repayment, political campaigns, gambling or activities that are against the law.</p>
         </div>
         <div className="aid-about-image">
-          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ff?auto=format&fit=crop&w=1400&q=85" alt="Applicants ready to move forward" />
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85" alt="Applicants ready to move forward" />
         </div>
       </section>
 

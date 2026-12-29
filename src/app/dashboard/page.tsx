@@ -31,7 +31,6 @@ export default async function DashboardPage() {
       documents: { orderBy: { createdAt: "desc" } },
       notifications: { orderBy: { createdAt: "desc" }, take: 10 },
       customRequests: { orderBy: { createdAt: "desc" } },
-      transactions: { orderBy: { createdAt: "desc" } },
     },
   });
 
@@ -41,6 +40,17 @@ export default async function DashboardPage() {
 
   if (user.status !== "APPROVED") {
     redirect("/pending");
+  }
+
+  let transactionRecords: Awaited<ReturnType<typeof prisma.transaction.findMany>> = [];
+  try {
+    transactionRecords = await prisma.transaction.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    });
+  } catch (error) {
+    if ((error as { code?: string }).code !== "P2021") throw error;
+    console.warn("Transaction table is unavailable; transaction history will be empty.");
   }
 
   const otherDocs = user.documents.filter((d) => d.type === DocType.OTHER).map((d) => ({
@@ -55,7 +65,7 @@ export default async function DashboardPage() {
     name: r.name,
     status: r.status,
   }));
-  const transactions = user.transactions.map((t) => ({
+  const transactions = transactionRecords.map((t) => ({
     id: t.id,
     reference: t.reference,
     type: t.type,
