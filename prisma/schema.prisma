@@ -26,6 +26,7 @@ model User {
   receivedMessages Message[]      @relation("ReceivedMessages")
   conversations  Conversation[]
   customRequests CustomRequest[]
+  transactions Transaction[]
 }
 
 enum Role {
@@ -72,6 +73,20 @@ model CustomRequest {
   name        String
   status      String   @default("PENDING")
   createdAt   DateTime  @default(now())
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reference   String   @unique
+  type        String   // DISBURSEMENT, GRANT, LOAN, REIMBURSEMENT
+  amount      Decimal
+  currency    String   @default("USD")
+  status      String   @default("PENDING") // PENDING, COMPLETED, REJECTED, CANCELLED
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 enum DocType {

@@ -18,34 +18,31 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AID Foundation",
-    template: "%s | AID Foundation",
+    default: "LAFONDATION",
+    template: "%s | LAFONDATION",
   },
-  description: "Alliance for Implant Dentistry - knowledge, mentoring and community for implant professionals",
-  verification: {
-    google: "gmxRo3fnXDLAGU_pQ_gjdN0g1h8NS0F6_6OCGQPeusY",
-  },
+  description: "Financial support, guidance and connections for individuals ready to learn, build and create change.",
   metadataBase: process.env.NEXTAUTH_URL ? new URL(process.env.NEXTAUTH_URL) : undefined,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://aid-foundation.com/en/",
-    siteName: "AID Foundation",
-    title: "AID Foundation",
-    description: "Alliance for Implant Dentistry - knowledge, mentoring and community for implant professionals",
+    url: "https://lafondation.org",
+    siteName: "LAFONDATION",
+    title: "LAFONDATION",
+    description: "Financial support, guidance and connections for individuals ready to learn, build and create change.",
     images: [
       {
         url: "/images/logo-primary.png.jfif",
         width: 1200,
         height: 630,
-        alt: "LAFONDATION SAMUEL ET'00 Logo",
+        alt: "LAFONDATION Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LAFONDATION | Officiel SAMUEL ET'00",
-    description: "Bienvenue à la fondation SAMUEL ET'00 - Plateforme de gestion et d'inscription",
+    title: "LAFONDATION",
+    description: "Financial support, guidance and connections for individuals ready to learn, build and create change.",
     images: ["/images/logo-primary.png.jfif"],
   },
   icons: {

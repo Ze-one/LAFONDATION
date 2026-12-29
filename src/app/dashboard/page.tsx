@@ -31,6 +31,7 @@ export default async function DashboardPage() {
       documents: { orderBy: { createdAt: "desc" } },
       notifications: { orderBy: { createdAt: "desc" }, take: 10 },
       customRequests: { orderBy: { createdAt: "desc" } },
+      transactions: { orderBy: { createdAt: "desc" } },
     },
   });
 
@@ -54,6 +55,16 @@ export default async function DashboardPage() {
     name: r.name,
     status: r.status,
   }));
+  const transactions = user.transactions.map((t) => ({
+    id: t.id,
+    reference: t.reference,
+    type: t.type,
+    amount: t.amount.toString(),
+    currency: t.currency,
+    status: t.status,
+    description: t.description,
+    createdAt: t.createdAt,
+  }));
 
   return (
     <>
@@ -63,6 +74,7 @@ export default async function DashboardPage() {
         signedReceipt={signedReceipt ? { id: signedReceipt.id, label: signedReceipt.fileName, status: signedReceipt.status } : null}
         certificate={certificate ? { id: certificate.id, label: certificate.fileName, status: certificate.status } : null}
         customRequests={customRequests}
+        transactions={transactions}
       />
       <ChatWrapper userId={user.id} userRole={user.role} />
     </>

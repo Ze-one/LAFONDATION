@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { UploadCenter } from "./upload-center";
+import { TransactionList } from "./transaction-list";
 import { NotificationCenter } from "./notification-center";
 import { ProfileMenu } from "@/components/profile-menu";
 import { Status, DocStatus } from "@prisma/client";
@@ -54,23 +55,42 @@ interface CustomRequest {
   status: string;
 }
 
-type Tab = "overview" | "documents";
+interface Transaction {
+  id: string;
+  reference: string;
+  type: string;
+  amount: string | number;
+  currency: string;
+  status: string;
+  description: string | null;
+  createdAt: Date;
+}
+
+type Tab = "overview" | "documents" | "transactions";
 
 export function DashboardContent({ 
   user, 
   otherDocs, 
   signedReceipt, 
   certificate,
-  customRequests = []
+  customRequests = [],
+  transactions = []
 }: { 
   user: User; 
   otherDocs: OtherDoc[]; 
   signedReceipt: OtherDoc | null; 
   certificate: OtherDoc | null;
   customRequests?: CustomRequest[];
+  transactions?: Transaction[];
 }) {
   const { t } = useLanguage();
   const [tab, setTab] = useState<Tab>("overview");
+
+  const completedTotal = transactions
+    .filter((transaction) => transaction.status === "COMPLETED")
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
+  const pendingCount = transactions.filter((transaction) => transaction.status === "PENDING").length;
+  const currency = transactions[0]?.currency ?? "USD";
 
   return (
     <main className="min-h-dvh bg-[#fbfbf8] px-4 py-10 text-[#171717] sm:py-16">
@@ -98,7 +118,7 @@ export function DashboardContent({
           </div>
         </motion.header>
 
-        <div className="flex gap-2 rounded-2xl bg-white p-1 shadow-sm">
+        <div className="flex flex-wrap gap-2 rounded-2xl bg-white p-1 shadow-sm">
           <button
             onClick={() => setTab("overview")}
             className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-300 ${
@@ -119,6 +139,16 @@ export function DashboardContent({
           >
             {t("uploadDocumentsTitle")}
           </button>
+          <button
+            onClick={() => setTab("transactions")}
+            className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-300 ${
+              tab === "transactions"
+                ? "bg-[#f6e900] text-[#171717]"
+                : "text-black/50 hover:text-black"
+            }`}
+          >
+            {t("transactions")}
+          </button>
         </div>
 
         {tab === "overview" ? (
@@ -134,6 +164,35 @@ export function DashboardContent({
                     {t("download")} (.pdf)
                   </a>
                 </Button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#f6e900] hover:shadow-xl">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-black">{t("fundingOverview")}</h2>
+                  <p className="mt-1 text-sm text-black/55">{t("fundingOverviewDesc")}</p>
+                </div>
+                <button
+                  onClick={() => setTab("transactions")}
+                  className="shrink-0 text-sm font-bold text-[#171717] underline underline-offset-4 hover:text-[#9c9200]"
+                >
+                  {t("viewTransactions")}
+                </button>
+              </div>
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl bg-[#f7f8f8] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/50">{t("totalReceived")}</p>
+                  <p className="mt-1 text-xl font-black">{completedTotal.toFixed(2)} {currency}</p>
+                </div>
+                <div className="rounded-xl bg-[#f7f8f8] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/50">{t("pendingCount")}</p>
+                  <p className="mt-1 text-xl font-black">{pendingCount}</p>
+                </div>
+                <div className="rounded-xl bg-[#f7f8f8] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/50">{t("transactionCount")}</p>
+                  <p className="mt-1 text-xl font-black">{transactions.length}</p>
+                </div>
               </div>
             </div>
 
@@ -154,6 +213,8 @@ export function DashboardContent({
               </div>
             )}
           </div>
+        ) : tab === "transactions" ? (
+          <TransactionList initialTransactions={transactions} />
         ) : (
           <Card className="border-black/10 bg-[#fbfbf8] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#f6e900] hover:shadow-xl">
             <CardHeader>
