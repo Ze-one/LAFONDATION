@@ -18,21 +18,21 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "LAFONDATION | Officiel SAMUEL ET'00",
-    template: "%s | SAMUEL ET'00",
+    default: "AID Foundation",
+    template: "%s | AID Foundation",
   },
-  description: "Bienvenue à la fondation SAMUEL ET'00 - Plateforme de gestion et d'inscription",
+  description: "Alliance for Implant Dentistry - knowledge, mentoring and community for implant professionals",
   verification: {
     google: "gmxRo3fnXDLAGU_pQ_gjdN0g1h8NS0F6_6OCGQPeusY",
   },
   metadataBase: process.env.NEXTAUTH_URL ? new URL(process.env.NEXTAUTH_URL) : undefined,
   openGraph: {
     type: "website",
-    locale: "fr_FR",
-    url: "https://lafondation.vercel.app",
-    siteName: "LAFONDATION SAMUEL ET'00",
-    title: "LAFONDATION | Officiel SAMUEL ET'00",
-    description: "Bienvenue à la fondation SAMUEL ET'00 - Plateforme de gestion et d'inscription",
+    locale: "en_US",
+    url: "https://aid-foundation.com/en/",
+    siteName: "AID Foundation",
+    title: "AID Foundation",
+    description: "Alliance for Implant Dentistry - knowledge, mentoring and community for implant professionals",
     images: [
       {
         url: "/images/logo-primary.png.jfif",

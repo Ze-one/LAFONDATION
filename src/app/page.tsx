@@ -14,6 +14,183 @@ const programs = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <main className="aid-page">
+      <header className="aid-header">
+        <div className="aid-utility">
+          <div className="aid-utility-inner">
+            <Link href="/login">Login</Link>
+            <span className="aid-language"><span>EN</span><b>⌄</b></span>
+          </div>
+        </div>
+        <div className="aid-nav">
+          <Link href="/" className="aid-logo" aria-label="AID Foundation home">
+            <img src="https://aid-foundation.com/wp-content/uploads/2023/08/logo.svg" alt="AID Foundation" />
+          </Link>
+          <nav className="aid-desktop-nav" aria-label="Main navigation">
+            <Link href="#about">About Us</Link>
+            <Link href="#events">Event calendar</Link>
+            <Link href="#offer">Offer</Link>
+            <Link href="/register">Membership</Link>
+            <Link href="#prize">Research prize</Link>
+            <Link href="#contact">Contact</Link>
+            <Link href="#knowledge">Knowledge Hub</Link>
+          </nav>
+          <button className={`aid-menu-button ${menuOpen ? "is-open" : ""}`} onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle menu" aria-expanded={menuOpen}>
+            <span /><span /><span />
+          </button>
+        </div>
+        {menuOpen && (
+          <nav className="aid-mobile-nav" aria-label="Mobile navigation">
+            <Link href="#about" onClick={() => setMenuOpen(false)}>About Us</Link>
+            <Link href="#events" onClick={() => setMenuOpen(false)}>Event calendar</Link>
+            <Link href="#offer" onClick={() => setMenuOpen(false)}>Offer</Link>
+            <Link href="/register" onClick={() => setMenuOpen(false)}>Membership</Link>
+            <Link href="#prize" onClick={() => setMenuOpen(false)}>Research prize</Link>
+            <Link href="#contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+            <Link href="#knowledge" onClick={() => setMenuOpen(false)}>Knowledge Hub</Link>
+          </nav>
+        )}
+      </header>
+
+      <section className="aid-hero">
+        <div className="aid-hero-copy">
+          <p>Alliance for Implant Dentistry</p>
+          <h1>Discover a world of knowledge and experience in our community.</h1>
+        </div>
+        <div className="aid-hero-media">
+          <video autoPlay muted loop playsInline poster="https://aid-foundation.com/wp-content/uploads/2023/08/home-vorteile-1-1024x779.webp">
+            <source src="https://aid-foundation.com/wp-content/uploads/2023/08/AIDmyGenerationSymposium-Short.mp4" type="video/mp4" />
+          </video>
+          <div className="aid-media-cards">
+            <div className="aid-media-card">
+              <img src="https://aid-foundation.com/wp-content/uploads/2023/08/home-vorteile-1-1024x779.webp" alt="AID community event" />
+            </div>
+            <div className="aid-media-card">
+              <img src="https://aid-foundation.com/wp-content/uploads/2023/08/home-vorteile-2-1024x779.webp" alt="AID mentoring session" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="aid-intro" id="knowledge">
+        <div className="aid-intro-inner">
+          <div className="aid-intro-quote">
+            <blockquote>&quot;An enrichment by and for professionals&quot;.</blockquote>
+          </div>
+          <div className="aid-intro-copy">
+            <p>The AID is a vibrant community of oral implantology professionals who share their valuable knowledge and rich experience with colleagues. The aim is to promote the transfer of knowledge between generations and to support the experts of tomorrow. To achieve this goal, AID offers coaching and mentoring as well as attractive training events.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="aid-values" id="offer">
+        <article>
+          <h2>Diversity</h2>
+          <p>From symposia to small and large study clubs, we offer the right setting for everyone.</p>
+        </article>
+        <article>
+          <h2>Progress</h2>
+          <p>Interaction between experienced mentors and dentists and dental technicians early in their careers fosters continuous learning and new perspectives.</p>
+        </article>
+      </section>
+
+      <section className="aid-events" id="events">
+        <div className="aid-events-intro">
+          <blockquote>&quot;Important experience and a valuable network&quot;</blockquote>
+        </div>
+        <div className="aid-events-grid">
+          <article>
+            <h2>Exciting events</h2>
+            <p>Our events not only offer a wealth of knowledge, but also plenty of space for inspiring discussions among colleagues.</p>
+          </article>
+          <article>
+            <h2>Mentoring Groups</h2>
+            <p>In our mentoring groups, experienced clinicians come together with a small group of participants to discuss clinical cases they have brought with them.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="aid-membership">
+        <div>
+          <h2>&quot;Are you in?&quot;</h2>
+          <p>Shape the future of oral implantology with us now.</p>
+        </div>
+        <Link href="/register">Become a member now</Link>
+      </section>
+
+      <section className="aid-about" id="about">
+        <div className="aid-about-copy">
+          <h2>About the AID Foundation</h2>
+          <p>AID stands for &quot;Alliance for Implant Dentistry&quot;. We are a foundation in which professionals in oral implant dentistry come together and share their knowledge across generations. Our primary goal is to share knowledge to younger colleagues.</p>
+          <div className="aid-president">
+            <img src="https://aid-foundation.com/wp-content/uploads/2026/10/Ramel_Signatur-1.png" alt="Christian Ramel signature" />
+            <div><strong>Christian Ramel</strong><span>President</span></div>
+          </div>
+          <Link href="/register">Become a member now</Link>
+        </div>
+        <div className="aid-about-image">
+          <img src="https://aid-foundation.com/wp-content/uploads/2025/06/Ramel2.jpg" alt="Christian Ramel" />
+        </div>
+      </section>
+
+      <section className="aid-stats">
+        <article><h2>More than 25 experts</h2><p>The knowledge acquired in the course of a professional life must not be lost. Our highly esteemed experts therefore help to pass on this invaluable asset to the younger generation.</p></article>
+        <article><h2>Up to 20 events per year</h2><p>Conveying knowledge in innovative and exciting formats: At events such as mentoring sessions, symposia, or the my Generation Academy, you will learn from experienced professionals and engage in discussions with colleagues on an equal footing.</p></article>
+        <article><h2>6 Jahre</h2><p>AID was founded on August 18, 2020, and looks back with pride on the past few years, which have been marked by exciting events, a growing community, and successful knowledge transfer.</p></article>
+        <article><h2>More than 150 members</h2><p>More than 150 members already benefit from our extensive knowledge transfer, which takes place in the form of exciting coaching and mentoring programs.</p></article>
+      </section>
+
+      <section className="aid-practical" id="prize">
+        <article className="aid-information">
+          <h2>Useful information.</h2>
+          <h3>Information and declaration of consent for implantology</h3>
+          <a href="#" onClick={(event) => event.preventDefault()}><span>DOWNLOAD PDF</span><b>↓</b></a>
+        </article>
+        <article className="aid-newsletter">
+          <h2>Newsletter registration</h2>
+          <form onSubmit={(event) => event.preventDefault()}>
+            <label>Salutation<select defaultValue=""><option value="" disabled>Please select</option><option>Mr.</option><option>Ms.</option><option>Not specified</option></select></label>
+            <div className="aid-form-row"><label>First name<input /></label><label>Last name<input /></label></div>
+            <label>Email<input type="email" /></label>
+            <label>Country<select defaultValue=""><option value="" disabled>Please select</option><option>Switzerland</option><option>Germany</option><option>Austria</option></select></label>
+            <button type="submit">Register</button>
+          </form>
+        </article>
+      </section>
+
+      <section className="aid-social" id="events-social">
+        <h2>From the AID world</h2>
+        <div className="aid-social-grid">
+          {[1,2,3,4].map((item) => (
+            <article key={item}>
+              <div className="aid-social-thumb"><span>AID</span></div>
+              <p>{item === 1 ? "Update from the AID community" : item === 2 ? "Academy highlights" : item === 3 ? "Mentoring programme" : "Symposium 2026"}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="aid-votes">
+        <h2>Member votes</h2>
+        <p>There are currently no member votes.</p>
+      </section>
+
+      <footer className="aid-footer" id="contact">
+        <div className="aid-footer-grid">
+          <div><h3>Contact</h3><p><strong>Alliance for Implant Dentistry (AID)</strong><br />Neckarsulmstrasse 28<br />2540 Grenchen</p><p>+41 32 644 32 80<br />info@aid-foundation.com</p></div>
+          <div><h3>Quick links</h3><Link href="#about">Foundation</Link><Link href="#events">Events</Link><Link href="/register">Membership</Link><Link href="#knowledge">Knowledge Hub</Link></div>
+          <div><h3>More</h3><Link href="#">Privacy policy</Link><Link href="#">Imprint</Link><Link href="#">Data protection</Link></div>
+          <div className="aid-footer-mark"><img src="https://aid-foundation.com/wp-content/uploads/2023/08/logo.svg" alt="AID Foundation" /></div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+function LegacyHome() {
   const { t } = useLanguage();
   const [counts, setCounts] = useState({ families: 0, funds: 0, programs: 0 });
 
